@@ -1,0 +1,6 @@
+npm install dotenv
+npm install pg pg-format
+npm install pg 
+npm install sequelize
+npm install pg pg-hstore
+npm install nodemailer

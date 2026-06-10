@@ -1,0 +1,3395 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   DARK MODE – CSS VARIABLE TOKENS
+   ========================================= */
+
+/* Light Mode defaults */
+:root {
+  --bg-page: #f3f4f6;
+  /* gray-100 – layout background */
+  --bg-card: #ffffff;
+  --bg-card-soft: #f9fafb;
+  /* gray-50 */
+  --bg-input: #ffffff;
+  --bg-sidebar: #312e81;
+  /* primary-900 */
+  --bg-header: rgba(255, 255, 255, 0.80);
+  --text-primary: #111827;
+  /* gray-900 */
+  --text-secondary: #6b7280;
+  /* gray-500 */
+  --text-muted: #9ca3af;
+  /* gray-400 */
+  --border-color: #e5e7eb;
+  /* gray-200 */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --input-border: #d1d5db;
+  /* gray-300 */
+}
+
+/* Dark Mode overrides – applied when <html class="dark"> */
+html.dark {
+  --bg-page: #0f172a;
+  /* slate-900 */
+  --bg-card: #1e293b;
+  /* slate-800 */
+  --bg-card-soft: #1a2540;
+  --bg-input: #263050;
+  --bg-sidebar: #0f172a;
+  /* even darker sidebar */
+  --bg-header: rgba(15, 23, 42, 0.90);
+  --text-primary: #f1f5f9;
+  /* slate-100 */
+  --text-secondary: #94a3b8;
+  /* slate-400 */
+  --text-muted: #64748b;
+  /* slate-500 */
+  --border-color: #334155;
+  /* slate-700 */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.40);
+  --input-border: #475569;
+  /* slate-600 */
+}
+
+/* Smooth transition for ALL elements when theme toggles */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ──────────── Dark-mode utility classes ──────────── */
+html.dark body,
+html.dark #root {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Layout wrappers */
+html.dark .dark-layout {
+  background-color: var(--bg-page) !important;
+}
+
+/* Cards / panels */
+html.dark .dark-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Soft card (e.g. gray-50 surfaces) */
+html.dark .dark-card-soft {
+  background-color: var(--bg-card-soft) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Generic text helpers */
+html.dark .dark-text {
+  color: var(--text-primary) !important;
+}
+
+html.dark .dark-text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+html.dark .dark-text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Borders */
+html.dark .dark-border {
+  border-color: var(--border-color) !important;
+}
+
+/* Inputs */
+html.dark .dark-input {
+  background-color: var(--bg-input) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Header */
+html.dark .dark-header {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Sidebar */
+html.dark .dark-sidebar {
+  background-color: var(--bg-sidebar) !important;
+}
+
+/* Tables */
+html.dark table thead {
+  background-color: var(--bg-card-soft) !important;
+}
+
+html.dark table tr {
+  border-color: var(--border-color) !important;
+}
+
+html.dark table td,
+html.dark table th {
+  color: var(--text-primary) !important;
+}
+
+html.dark table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Modals / overlays */
+html.dark .dark-modal {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Dropdown menus */
+html.dark .dark-dropdown {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.dark .dark-dropdown-item:hover {
+  background-color: var(--bg-card-soft) !important;
+}
+
+/* Gradient banner in accessible settings */
+html.dark .dark-banner {
+  background: linear-gradient(to right, #1e1b4b, #2e1065) !important;
+}
+
+/* ──────────── Tailwind dark: class fix-ups ──────────── */
+/* Some Tailwind bg-white / bg-gray-* classes need dark overrides */
+html.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark .bg-gray-50 {
+  background-color: var(--bg-card-soft) !important;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #1a2540 !important;
+}
+
+html.dark .bg-gray-200 {
+  background-color: #253050 !important;
+}
+
+html.dark .text-gray-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-gray-500 {
+  color: #64748b !important;
+}
+
+html.dark .text-gray-400 {
+  color: #475569 !important;
+}
+
+html.dark .border-gray-100 {
+  border-color: #334155 !important;
+}
+
+html.dark .border-gray-200 {
+  border-color: #334155 !important;
+}
+
+html.dark .border-gray-300 {
+  border-color: #475569 !important;
+}
+
+html.dark .shadow-xl {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .shadow {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .shadow-sm {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .shadow-lg {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* =========================================
+   DARK MODE – DASHBOARD & HEADER VISIBILITY FIXES
+   ========================================= */
+
+/* ── 1. HEADER: Welcome text & subtitle ── */
+html.dark .text-primary-900 {
+  color: #f1f5f9 !important;
+  /* near-white slate-100 */
+}
+
+html.dark .text-primary-700 {
+  color: #a5b4fc !important;
+  /* indigo-300 – keeps the accent color visible */
+}
+
+/* ── 2. HEADER: Search bar (input) ── */
+html.dark input[placeholder="Search pages..."],
+html.dark input[placeholder="Search anything..."] {
+  background-color: #1e293b !important;
+  /* slate-800 */
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input[placeholder="Search pages..."]::placeholder,
+html.dark input[placeholder="Search anything..."]::placeholder {
+  color: #64748b !important;
+  /* slate-500 */
+}
+
+/* Also target the search wrapper so the icon color is visible */
+html.dark input[placeholder="Search pages..."]:focus,
+html.dark input[placeholder="Search anything..."]:focus {
+  border-color: #6366f1 !important;
+  outline: none !important;
+}
+
+/* ── 3. DASHBOARD CARDS: gray text inside bg-white cards ── */
+/* Card label text (e.g. "Currently Working", "Absentees Today") */
+html.dark .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* slate-300 */
+html.dark .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+/* slate-400 */
+html.dark .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* slate-400 */
+html.dark .text-gray-400 {
+  color: #64748b !important;
+}
+
+/* slate-500 */
+
+/* ── 4. EMPLOYEE DASHBOARD: "Punch In: time" text ── */
+/* The span uses text-gray-500 and text-sm – already covered above */
+/* But the overall attendance card text needs white */
+html.dark .text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+/* ── 5. ABSENTEES COUNT: text-primary-900 (e.g. "9", "8") ── */
+/* Already covered by text-primary-900 fix above ✅ */
+
+/* ── 6. TASK DETAILS CARDS (Admin) ── 
+   bg-purple-50, bg-blue-50, bg-yellow-50, bg-green-50
+   These tiny colored cards need a dark-tinted but still colored background
+   so Total/Today/Pending/Completed labels stay visible without override */
+html.dark .bg-purple-50 {
+  background-color: rgba(109, 40, 217, 0.15) !important;
+  /* purple tint */
+  color: #e9d5ff !important;
+  /* purple-200 */
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+  /* blue tint */
+  color: #bfdbfe !important;
+  /* blue-200 */
+}
+
+html.dark .bg-yellow-50 {
+  background-color: rgba(202, 138, 4, 0.15) !important;
+  /* yellow tint */
+  color: #fef08a !important;
+  /* yellow-200 */
+}
+
+html.dark .bg-green-50 {
+  background-color: rgba(21, 128, 61, 0.15) !important;
+  /* green tint */
+  color: #bbf7d0 !important;
+  /* green-200 */
+}
+
+/* ── 7. EMPLOYEE PROJECT SUMMARY CARDS ── 
+   bg-orange-50 → dark orange tint (keep color identity, fix contrast) */
+html.dark .bg-orange-50 {
+  background-color: rgba(194, 65, 12, 0.15) !important;
+  /* orange tint */
+  color: #fed7aa !important;
+  /* orange-200 */
+}
+
+/* Ensure bold number labels inside those tinted cards are bright */
+html.dark .bg-purple-50 .text-2xl,
+html.dark .bg-blue-50 .text-2xl,
+html.dark .bg-yellow-50 .text-2xl,
+html.dark .bg-green-50 .text-2xl,
+html.dark .bg-orange-50 .text-xl {
+  color: inherit !important;
+}
+
+/* ── 8. PROJECT SUMMARY LABEL NUMBERS (Admin & Employee) ── 
+   text-orange-700, text-blue-700, text-green-700 should stay their hue
+   but be lightened for dark mode readability */
+html.dark .text-orange-700 {
+  color: #fb923c !important;
+}
+
+/* orange-400 */
+html.dark .text-blue-700 {
+  color: #60a5fa !important;
+}
+
+/* blue-400 */
+html.dark .text-green-700 {
+  color: #4ade80 !important;
+}
+
+/* green-400 */
+
+/* ── 9. DROPDOWN SEARCH RESULTS (both headers) ── */
+html.dark .bg-white.shadow-lg.rounded-xl.border {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* ── 10. HEADER SUBTITLE TEXT ("IBM Admin Panel") ── */
+/* Covered by .text-gray-500 fix above ✅ */
+
+/* ── 11. CARD HEADER SECTION LABEL TEXT (h2, h3 inside cards) ── */
+html.dark h2,
+html.dark h3 {
+  color: var(--text-primary) !important;
+}
+
+/* ── 12. Generic <span> and <p> inside dark cards ── */
+html.dark .font-medium {
+  color: inherit;
+}
+
+html.dark .font-semibold {
+  color: inherit;
+}
+
+
+
+/* GLOBAL SCALING FIX - Matches 67% Browser Zoom */
+html {
+  zoom: 67%;
+}
+
+/* 
+   FIX for "Unwanted White Space" at bottom:
+   When 'zoom' is used in Chrome/Edge, 'vh' units do NOT scale.
+   100vh remains the physical window height, which covers only 67% of the zoomed-out page.
+   We must scale vh units manually: 100 / 0.67 ≈ 149.3
+*/
+html,
+body,
+#root {
+  min-height: 149.3vh;
+  /* Compensate for zoom */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  /* Ensure white background */
+}
+
+/* Override Tailwind utilities to fill the full zoomed screen */
+@layer utilities {
+  .min-h-screen {
+    min-height: 149.3vh !important;
+  }
+
+  .h-screen {
+    height: 149.3vh !important;
+  }
+}
+
+/* Hide scrollbars but keep scroll behaviour */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* =========================================
+   FIXED: CUSTOM BLUE TOGGLE SWITCH
+   ========================================= */
+@layer components {
+  .toggle-switch {
+    @apply relative w-11 h-6 bg-gray-300 rounded-full cursor-pointer transition-all duration-300;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .toggle-switch::before {
+    content: "";
+    @apply absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full shadow transition-all duration-300;
+  }
+
+  .toggle-switch:checked {
+    @apply bg-blue-500;
+  }
+
+  .toggle-switch:checked::before {
+    @apply translate-x-5;
+  }
+}
+
+/* =========================================
+    PULSE ANIMATION FOR UNREAD MESSAGES
+========================================= */
+@keyframes blink-border {
+  0% {
+    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+
+  50% {
+    border-color: rgba(79, 70, 229, 1);
+    box-shadow: 0 0 10px 2px rgba(99, 102, 241, 0.5);
+  }
+
+  100% {
+    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+}
+
+.blink-card {
+  animation: blink-border 2s infinite ease-in-out !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+  z-index: 10;
+}
+
+/* =========================================
+    ROW BLINK ANIMATION
+========================================= */
+@keyframes blinkHighlight {
+  0% {
+    background-color: #fff;
+  }
+
+  50% {
+    background-color: #ffecec;
+  }
+
+  100% {
+    background-color: #fff;
+  }
+}
+
+.row-blink {
+  animation: blinkHighlight 1s infinite;
+  border-left: 4px solid red !important;
+}
+
+/* =========================================
+   LANDING PAGE STYLES
+   ========================================= */
+@layer components {
+  .btn-landing-primary {
+    @apply inline-block px-8 py-3 rounded-full font-semibold bg-landing-primary text-white shadow-lg shadow-landing-primary/20 hover:bg-landing-primary-dark hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply inline-block px-8 py-3 rounded-full font-semibold border-2 border-landing-primary text-landing-primary hover:bg-landing-bg-blue transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 rounded-3xl shadow-2xl shadow-blue-500/10;
+  }
+}
+
+/* =========================================
+   VIDEO CALL SPEAKING RINGS
+   ========================================= */
+.speaking-avatar-ring {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.5), 0 0 20px 2px rgba(99, 102, 241, 0.3);
+  border-color: #6366f1 !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.speaking-video-ring {
+  box-shadow: inset 0 0 0 3px #6366f1, 0 0 20px rgba(99, 102, 241, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+/* =========================================================================
+   DARK MODE – ATTENDANCE & TASKS PAGE FIXES
+   Pure CSS overrides. No JSX/logic changes.
+   ========================================================================= */
+
+/* ───────────────────────────────────────────────────────────────
+   A) DATE PICKER – Both Admin & Employee Attendance
+   ─────────────────────────────────────────────────────────────── */
+html.dark input[type="date"] {
+  background-color: #1e293b !important;
+  /* slate-800 */
+  color: #f1f5f9 !important;
+  /* near-white */
+  border-color: #334155 !important;
+  /* slate-700 */
+}
+
+html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.8);
+  /* make the calendar icon white */
+}
+
+html.dark input[type="date"]:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25) !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   B) CORRECTION REQUESTS BUTTON – restore original (do not dull)
+   Uses: bg-red-100 text-red-600 animate-pulse rounded-full
+   We just stop the dark override from killing bg-red-100
+   ─────────────────────────────────────────────────────────────── */
+html.dark .bg-red-100 {
+  background-color: rgba(254, 226, 226, 0.15) !important;
+  /* very subtle red tint */
+  color: #fca5a5 !important;
+  /* red-300 – keep it red */
+}
+
+/* ───────────────────────────────────────────────────────────────
+   C) TYPE OF WORK & STATUS BADGES – keep original vivid look
+   The badges use inline conditional classes. We only need to fix
+   the tint backgrounds so they show their proper badge hue.
+   ─────────────────────────────────────────────────────────────── */
+/* Blue "Working" badge */
+html.dark .bg-blue-100 {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+/* Green "Full Day / Present" badge */
+html.dark .bg-green-100 {
+  background-color: rgba(21, 128, 61, 0.2) !important;
+  color: #86efac !important;
+}
+
+/* Yellow "Half-Day" badge */
+html.dark .bg-yellow-100 {
+  background-color: rgba(202, 138, 4, 0.2) !important;
+  color: #fde68a !important;
+}
+
+/* Red "Leave / Absent / Unpaid" badge */
+html.dark .bg-red-100 {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+  color: #fca5a5 !important;
+}
+
+/* Gray fallback */
+html.dark .bg-gray-100 {
+  background-color: rgba(100, 116, 139, 0.2) !important;
+  color: #94a3b8 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   D) EXPORT CSV BUTTON – Employee Attendance
+   Uses: px-4 py-2 bg-indigo-600 text-white rounded-lg
+   Indigo buttons are fine already (solid color), but let's ensure
+   they stay visible (the bg-indigo-600 won't be killed by !important
+   since we haven't overridden bg-indigo-600 before)
+   ─────────────────────────────────────────────────────────────── */
+/* No override needed – bg-indigo-600 keeps its color naturally */
+
+/* ───────────────────────────────────────────────────────────────
+   E) DOWNLOAD CSV BUTTON – Admin Attendance same class, same approach
+   ─────────────────────────────────────────────────────────────── */
+/* No override needed – bg-indigo-600 solid color is preserved */
+
+/* ───────────────────────────────────────────────────────────────
+   F) ATTENDANCE TABLE & ROWS
+   ─────────────────────────────────────────────────────────────── */
+/* Table wrapper (bg-white rounded-2xl) already handled by global .bg-white rule */
+/* Table rows hover */
+html.dark tr.hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-50:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* Table header text */
+html.dark thead tr {
+  border-color: #334155 !important;
+}
+
+html.dark thead th {
+  color: #94a3b8 !important;
+}
+
+/* Table body dividers */
+html.dark tbody tr {
+  border-color: #1e293b !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   G) TASKS PAGE – Title "Admin Task Review Panel" / "My Task Panel"
+   Uses: text-gray-800 tracking-tight (inside bg-[#f4f6f9])
+   The page bg is hard-coded as className="...bg-[#f4f6f9]..."
+   We need to make h1 white and fix the outer bg too.
+   ─────────────────────────────────────────────────────────────── */
+/* Page-level background (tasks & other pages that use bg-[#f4f6f9]) */
+html.dark [class*="bg-\[#f4f6f9\]"],
+html.dark .bg-\[#f4f6f9\] {
+  background-color: var(--bg-page) !important;
+}
+
+/* h1 title text */
+html.dark h1 {
+  color: #f1f5f9 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   H) TASKS – Table Cards (bg-white with TaskTable component)
+   ─────────────────────────────────────────────────────────────── */
+/* Already handled: .bg-white → var(--bg-card) dark */
+
+/* TaskTable header strip: bg-red-50/50 and bg-blue-50/50 */
+html.dark .bg-red-50\/50 {
+  background-color: rgba(220, 38, 38, 0.1) !important;
+}
+
+html.dark .bg-blue-50\/50 {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+html.dark .bg-red-50\/30 {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+
+html.dark .bg-blue-50\/30 {
+  background-color: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Table th labels in task tables */
+html.dark table thead th.text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Table body row text */
+html.dark table tbody td {
+  color: #cbd5e1 !important;
+}
+
+/* Task-row unread background (inline style sets white/#fff1f0/#f0f5ff) 
+   We target by class since inline styles beat CSS – handled via JS */
+/* Override the hardcoded inline backgroundColor by setting a dark-mode data attr approach.
+   Since these are inline styles set from JS we can't override with pure CSS.
+   As a fallback, at least the text will be readable. */
+
+/* ───────────────────────────────────────────────────────────────
+   I) TASKS – Search Bar inputs
+   Uses placeholder="Search tasks..."
+   ─────────────────────────────────────────────────────────────── */
+html.dark input[placeholder="Search tasks..."] {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input[placeholder="Search tasks..."]::placeholder {
+  color: #64748b !important;
+}
+
+html.dark input[placeholder="Search tasks..."]:focus {
+  border-color: #6366f1 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   J) TASKS – Status <select> Dropdown (All/Pending/In Progress/Completed)
+   ─────────────────────────────────────────────────────────────── */
+html.dark select {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark select option {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+/* TaskTable priority header select (red-tinted) */
+html.dark select.border-red-100 {
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+
+html.dark select.border-blue-100 {
+  border-color: rgba(37, 99, 235, 0.4) !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   K) TASKS – Status change dropdown popup (absolute bg-white)
+   ─────────────────────────────────────────────────────────────── */
+html.dark .absolute.bg-white.border.border-gray-100.shadow-xl.rounded-lg {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .absolute.bg-white.border.border-gray-100.shadow-xl.rounded-lg>div {
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .absolute.bg-white.border.border-gray-100.shadow-xl.rounded-lg>div:hover {
+  background-color: #334155 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   L) TASKS – Status badges in table rows  
+   bg-green-100 text-green-700 / bg-blue-100 text-blue-700 / bg-yellow-100 text-yellow-700
+   Already fixed by section B above – preserved their colored look ✅
+   ─────────────────────────────────────────────────────────────── */
+
+/* ───────────────────────────────────────────────────────────────
+   M) TASKS – Pagination footer
+   Uses bg-gray-50 for footer bar
+   ─────────────────────────────────────────────────────────────── */
+html.dark .bg-gray-50 {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-gray-50 button {
+  color: #cbd5e1 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   N) ATTENDANCE CALENDAR CELLS
+   Calendar uses: bg-yellow-50, bg-red-50, bg-gray-50, bg-white, bg-indigo-50
+   ─────────────────────────────────────────────────────────────── */
+html.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  color: #c7d2fe !important;
+  /* indigo-200 */
+}
+
+/* bg-gray-100 for calendar weekday header */
+html.dark .bg-gray-100 {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   O) TABLE DIVIDERS (divide-y divide-gray-50)
+   ─────────────────────────────────────────────────────────────── */
+html.dark .divide-y>* {
+  border-color: #1e293b !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   P) INDIGO-700 text (used in attendance history "Attendance History" title)
+   ─────────────────────────────────────────────────────────────── */
+html.dark .text-indigo-700 {
+  color: #a5b4fc !important;
+}
+
+/* indigo-300 */
+html.dark .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+
+html.dark .text-indigo-500 {
+  color: #818cf8 !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Q) REQUEST CORRECTION buttons in table (purple)
+   ─────────────────────────────────────────────────────────────── */
+html.dark .bg-purple-100 {
+  background-color: rgba(109, 40, 217, 0.2) !important;
+  color: #d8b4fe !important;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   R) GENERAL INPUTS (all text inputs in dark mode)
+   Covers attendance/tasks forms, modals, etc.
+   ─────────────────────────────────────────────────────────────── */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="search"],
+html.dark textarea {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input[type="text"]::placeholder,
+html.dark input[type="email"]::placeholder,
+html.dark input[type="search"]::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* =========================================================================
+   DARK MODE – PROJECTS PAGE POPUP FIXES
+   Pure CSS overrides. No JSX/logic changes.
+   ========================================================================= */
+
+/* ── A) Project Details Modal – main bg-white container ── */
+/* The modal uses bg-white rounded-2xl — already covered by global .bg-white rule */
+/* but we need to handle the inner full-height overflow div too */
+html.dark .bg-white.rounded-2xl.shadow-2xl {
+  background-color: var(--bg-card) !important;
+}
+
+/* ── B) Modal Hero Section (border-b bg-white) ── */
+html.dark .relative.p-8.pb-12.bg-white.border-b {
+  background-color: var(--bg-card) !important;
+  border-color: #1e293b !important;
+}
+
+/* ── C) LEFT PANEL (bg-white in details grid) ── */
+html.dark .lg\:col-span-8.p-8.border-r.border-gray-100.bg-white {
+  background-color: var(--bg-card) !important;
+  border-color: #1e293b !important;
+}
+
+/* ── D) PROJECT SUMMARY SECTION – right panel (bg-white/50) ── */
+html.dark .lg\:col-span-4.p-8.bg-white\/50 {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  /* dark semi-transparent */
+}
+
+/* ── E) STATS CARDS in modal (bg-gray-50 Total/Completed/Pending) ── */
+/* Already handled: bg-gray-50 → #1e293b */
+
+/* ── F) PROJECT SUMMARY TEXT CARD (bg-gray-50 p-5 rounded-xl) ── */
+html.dark .text-gray-600.leading-relaxed.text-sm.bg-gray-50.p-5.rounded-xl {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+/* ── G) TEAM LEAD BADGE (bg-indigo-50 border-indigo-100 rounded-xl) ── */
+html.dark .flex.items-center.gap-3.p-3.bg-indigo-50.border.border-indigo-100.rounded-xl {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+html.dark .flex.items-center.gap-3.p-3.bg-indigo-50 .text-sm.font-bold.text-gray-900 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .flex.items-center.gap-3.p-3.bg-indigo-50 .text-\[10px\].text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* ── H) MEMBER CHIPS (bg-gray-50 border-gray-200 rounded-lg) ── */
+html.dark .flex.items-center.gap-2.px-3.py-2.bg-gray-50.border.border-gray-200.rounded-lg {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .flex.items-center.gap-2.px-3.py-2.bg-gray-50.border.border-gray-200.rounded-lg:hover {
+  background-color: #334155 !important;
+}
+
+/* ── I) MANAGE TEAM MEMBER SELECT DROPDOWN (bg-white border rounded-xl p-3 shadow-xl) ── */
+html.dark .bg-white.border.border-gray-200.rounded-xl.p-3.mb-4 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.border.border-gray-200.rounded-xl.p-3.mb-4 label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-white.border.border-gray-200.rounded-xl.p-3.mb-4 label:hover {
+  background-color: #334155 !important;
+}
+
+/* ── J) DISCUSSION section – other user messages (bg-gray-50 replies) ── */
+html.dark .bg-gray-50.p-4.rounded-r-2xl.rounded-bl-2xl {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-gray-50.p-4.rounded-r-2xl.rounded-bl-2xl:hover {
+  background-color: #263349 !important;
+}
+
+/* ── K) ADD TASK FORM (bg-gray-50 rounded-xl border-indigo-100) ── */
+html.dark .mb-6.p-4.bg-gray-50.rounded-xl.border.border-indigo-100 {
+  background-color: #1e293b !important;
+}
+
+/* ── L) PROJECT TASK TABLE wrapper (rounded-xl border bg-white) ── */
+html.dark .overflow-x-auto.rounded-xl.border.border-gray-100.bg-white {
+  background-color: var(--bg-card) !important;
+  border-color: #1e293b !important;
+}
+
+/* ── M) TASKS TABLE HOVER ── */
+html.dark tr.hover\:bg-gray-50:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* ── N) DELETE BUTTON – keep original red styling (DO NOT override) ── */
+/* px-4 py-2 bg-red-50 text-red-500 border border-red-100 rounded-lg hover:bg-red-100 */
+/* Intentionally NOT styled here — it retains its default red look in dark mode */
+
+/* ── O) VIEW DETAILS BUTTON on project card ── */
+html.dark button.px-6.py-2.bg-white.border-2.border-indigo-50.text-indigo-600 {
+  background-color: #1e293b !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  color: #a5b4fc !important;
+}
+
+html.dark button.px-6.py-2.bg-white.border-2.border-indigo-50.text-indigo-600:hover {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+/* ── P) DOCUMENT DOWNLOAD / VIEW BUTTONS styling ── */
+/* They use bg-indigo-600 (preserved) — no override needed, bg-indigo-600 keeps its color ✅ */
+
+/* ── Q) PROGRESS BAR TRACK (bg-gray-100) ── */
+html.dark .h-4.w-full.bg-gray-100.rounded-full {
+  background-color: #1e293b !important;
+}
+
+/* ── R) Close button on modal (bg-gray-50 hover:bg-gray-100) ── */
+html.dark .absolute.top-4.right-4.z-50.p-2.bg-gray-50 {
+  background-color: #263349 !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .absolute.top-4.right-4.z-50.p-2.bg-gray-50:hover {
+  background-color: #334155 !important;
+}
+
+/* =========================================================================
+   DARK MODE – MEETINGS PAGE FIXES (Admin + Employee)
+   ========================================================================= */
+
+/* ── A) Page background (bg-gray-50 in meetings page) ── */
+/* Already covered by bg-gray-50 → #1e293b rule above */
+
+/* ── B) Available Users card (bg-white p-6 rounded-xl shadow-lg) ── */
+html.dark .bg-white.p-6.rounded-xl.shadow-lg {
+  background-color: var(--bg-card) !important;
+}
+
+/* ── C) User list section header sticky labels (bg-white/95 backdrop-blur) ── */
+html.dark .text-xs.font-bold.text-gray-500.uppercase.tracking-wider.sticky.top-0 {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #94a3b8 !important;
+}
+
+/* ── D) SEGMENTED FILTER TABS  ── */
+/* Container: bg-gray-100 p-1 rounded-lg */
+html.dark .flex.bg-gray-100.p-1.rounded-lg.mb-4 {
+  background-color: #0f172a !important;
+  /* deeper dark for tab rail */
+}
+
+/* Active tab: bg-white text-sky-700 shadow-sm */
+html.dark .flex.bg-gray-100.p-1.rounded-lg.mb-4 button[class*="bg-white"] {
+  background-color: #1e293b !important;
+  /* charcoal active state */
+  color: #38bdf8 !important;
+  /* sky-400 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Inactive tab: text-gray-500 hover:text-gray-700 hover:bg-gray-50 */
+html.dark .flex.bg-gray-100.p-1.rounded-lg.mb-4 button:not([class*="bg-white"]) {
+  color: #64748b !important;
+}
+
+html.dark .flex.bg-gray-100.p-1.rounded-lg.mb-4 button:not([class*="bg-white"]):hover {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+/* ── E) Instant Meet LIVE button – keep original red ── */
+/* bg-red-600 is not overridden → already red in dark mode ✅ */
+
+/* ── F) Meeting page outer div (bg-gray-100 from VideoConference.jsx wrapper) ── */
+html.dark .w-full.h-screen.bg-gray-100 {
+  background-color: var(--bg-page) !important;
+}
+
+/* =========================================================================
+   DARK MODE – SCHEDULE MEETING POPUP FIXES
+   ========================================================================= */
+
+/* ── A) Modal container (bg-white p-6 rounded-xl shadow-2xl) ── */
+html.dark .bg-white.p-6.rounded-xl.shadow-2xl {
+  background-color: #0f172a !important;
+  /* deep dark modal */
+  color: #f1f5f9 !important;
+}
+
+/* ── B) Modal sticky header & footer (sticky bg-white z-10) ── */
+html.dark .sticky.top-0.bg-white.z-10,
+html.dark .sticky.bottom-0.bg-white {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+/* ── C) All labels inside the modal (text-gray-700, text-sm font-medium) ── */
+html.dark .bg-white.p-6.rounded-xl.shadow-2xl label {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-2xl p {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-2xl h3 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-2xl h4 {
+  color: #a5b4fc !important;
+}
+
+/* ── D) datetime-local input ── */
+html.dark input[type="datetime-local"] {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.8);
+}
+
+html.dark input[type="datetime-local"]::-webkit-date-and-time-value {
+  color: #f1f5f9 !important;
+}
+
+/* ── E) Participant scroll container (bg-gray-50 border rounded-lg p-3) ── */
+html.dark .space-y-4.max-h-96.overflow-y-auto.border.rounded-lg.p-3.bg-gray-50,
+html.dark .space-y-3.max-h-64.overflow-y-auto.border.rounded-md.p-3.bg-gray-50 {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+}
+
+/* ── F) Schedule Meeting – Participant card hover (border-gray-300 hover:bg-gray-100) ── */
+html.dark div.border.rounded-xl.p-3.flex.items-center.gap-3.cursor-pointer {
+  border-color: #334155 !important;
+  background-color: #1e293b !important;
+}
+
+html.dark div.border.rounded-xl.p-3.flex.items-center.gap-3.cursor-pointer:hover {
+  background-color: #263349 !important;
+  /* dark hover – no white flash */
+}
+
+/* ── G) Schedule Meeting – Participant SELECTED state (bg-sky-50 border-sky-500) ── */
+html.dark div.border-sky-500.bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.15) !important;
+  /* sky tint */
+  border-color: #0ea5e9 !important;
+}
+
+html.dark div.border-sky-500.bg-sky-50 p.font-semibold {
+  color: #38bdf8 !important;
+}
+
+html.dark div.border-sky-500.bg-sky-50 p.text-sm.text-gray-500 {
+  color: #7dd3fc !important;
+}
+
+/* ── H) Non-selected participant card text ── */
+html.dark div.border.rounded-xl.p-3.flex.items-center.gap-3.cursor-pointer p.font-semibold {
+  color: #e2e8f0 !important;
+}
+
+html.dark div.border.rounded-xl.p-3.flex.items-center.gap-3.cursor-pointer p.text-sm {
+  color: #94a3b8 !important;
+}
+
+/* =========================================================================
+   DARK MODE – INSTANT MEETING POPUP FIXES
+   ========================================================================= */
+
+/* ── A) InstantMeetForm uses same bg-white p-6 rounded-xl shadow-2xl – covered above ✅ */
+
+/* ── B) Participant label rows (hover:bg-gray-100 rounded cursor-pointer) ── */
+html.dark label.flex.items-center.space-x-2.text-sm.p-2.rounded.cursor-pointer {
+  color: #cbd5e1 !important;
+}
+
+html.dark label.flex.items-center.space-x-2.text-sm.p-2.rounded.cursor-pointer:hover {
+  background-color: #263349 !important;
+  /* dark hover – no white flash */
+  color: #f1f5f9 !important;
+}
+
+/* ── C) Admin name in participant list (text-purple-700) ── */
+html.dark label.flex.items-center.space-x-2 span.font-semibold {
+  color: #d8b4fe !important;
+  /* purple-300 – readable but still purple */
+}
+
+/* ── D) Section headers inside participant list (text-purple-700 / text-indigo-700) ── */
+html.dark .space-y-3 h4.font-semibold.text-purple-700 {
+  color: #d8b4fe !important;
+}
+
+html.dark .space-y-3 h4.font-semibold.text-indigo-700 {
+  color: #a5b4fc !important;
+}
+
+html.dark .space-y-4 h4.font-semibold.text-purple-700 {
+  color: #d8b4fe !important;
+}
+
+html.dark .space-y-4 h4.font-semibold.text-indigo-700 {
+  color: #a5b4fc !important;
+}
+
+/* ── E) Search participants input (already covered by R general inputs above ✅) ── */
+
+/* =========================================================================
+   DARK MODE – MEETINGS PAGE FINAL POLISH
+   Fixes: LIVE card, Available badge, PDF/Word badges, View/Download buttons
+   ========================================================================= */
+
+/* ── 1) LIVE MEETING CARD (bg-red-50 border-red-200) ──
+   The LIVE card uses: bg-red-50 border-red-200
+   Our earlier bg-red-50 global rule only applies rgba tint — that washes the text.
+   We need a proper dark background + white text specifically for the MeetingListItem. */
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-red-50 {
+  background-color: rgba(127, 29, 29, 0.25) !important;
+  /* deep red-tinted dark */
+  border-color: rgba(220, 38, 38, 0.4) !important;
+}
+
+/* Title text inside LIVE card (text-gray-800) */
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-red-50 h4.text-gray-800 {
+  color: #f1f5f9 !important;
+  /* near-white */
+}
+
+/* Date/time text (text-gray-600, text-gray-500) */
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-red-50 p.text-gray-600,
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-red-50 p.text-gray-500 {
+  color: #cbd5e1 !important;
+  /* slate-300 */
+}
+
+/* The Join Now (LIVE) button uses bg-red-600 animate-pulse — keep exactly as-is (solid red, no override) ✅ */
+
+/* ── 2) NORMAL MEETING CARD (bg-white border-gray-200) – future/scheduled meeting ── */
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-white {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-white h4.text-gray-800,
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-white p.text-gray-600,
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-white p.text-gray-500 {
+  color: #cbd5e1 !important;
+}
+
+/* ── 3) ENDED MEETING CARD (bg-gray-100 border-gray-200 opacity-75) ── */
+html.dark div.flex.items-center.p-4.border.rounded-xl.shadow-sm.mb-3.bg-gray-100 {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+  border-color: #1e293b !important;
+}
+
+/* ── 4) AVAILABLE USER BADGE (bg-green-200 text-green-800) ──
+   Our global .bg-green-100 rule doesn't touch bg-green-200.
+   Target it directly to keep vivid green in dark mode. */
+html.dark .bg-green-200.text-green-800 {
+  background-color: rgba(21, 128, 61, 0.35) !important;
+  /* vivid green tint */
+  color: #86efac !important;
+  /* green-300 – bright & readable */
+}
+
+/* ── 5) AWAY BADGE (bg-yellow-200 text-yellow-800) ── */
+html.dark .bg-yellow-200.text-yellow-800 {
+  background-color: rgba(161, 98, 7, 0.3) !important;
+  color: #fde68a !important;
+  /* yellow-200 */
+}
+
+/* ── 6) BUSY BADGE (bg-red-200 text-red-800) ── */
+html.dark .bg-red-200.text-red-800 {
+  background-color: rgba(185, 28, 28, 0.3) !important;
+  color: #fca5a5 !important;
+  /* red-300 */
+}
+
+/* ── 7) USER BADGE ROW HOVER (hover:bg-gray-50 on UserBadge div) ──
+   Remove the white flash, replace with dark hover */
+html.dark div.flex.items-center.space-x-2.p-2.rounded-lg.hover\:bg-gray-50:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+html.dark div.flex.items-center.space-x-2.p-2.rounded-lg .font-semibold.text-gray-800 {
+  color: #e2e8f0 !important;
+}
+
+html.dark div.flex.items-center.space-x-2.p-2.rounded-lg .text-xs.text-gray-500 {
+  color: #64748b !important;
+}
+
+/* ── 8) PDF BUTTON – restore brand red (bg-red-50 text-red-600 border-red-100) ──
+   The global .bg-red-100 override kept red tint, but bg-red-50 needs its own rule.
+   UploadModule uses: bg-red-50 text-red-600 px-2 py-1 rounded text-xs hover:bg-red-100 */
+html.dark button.bg-red-50.text-red-600 {
+  background-color: rgba(220, 38, 38, 0.15) !important;
+  color: #fca5a5 !important;
+  /* red-300 – bright red */
+  border-color: rgba(220, 38, 38, 0.3) !important;
+}
+
+html.dark button.bg-red-50.text-red-600:hover {
+  background-color: rgba(220, 38, 38, 0.25) !important;
+}
+
+/* ── 9) WORD BUTTON – restore brand blue (bg-blue-50 text-blue-600 border-blue-100) ── */
+html.dark button.bg-blue-50.text-blue-600 {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+  color: #93c5fd !important;
+  /* blue-300 – bright blue */
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+html.dark button.bg-blue-50.text-blue-600:hover {
+  background-color: rgba(37, 99, 235, 0.28) !important;
+}
+
+/* ── 10) VIEW SUMMARY BUTTON (bg-indigo-50 text-indigo-600 border-indigo-100) ── */
+html.dark button.bg-indigo-50.text-indigo-600 {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+  color: #a5b4fc !important;
+  /* indigo-300 */
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+html.dark button.bg-indigo-50.text-indigo-600:hover {
+  background-color: rgba(99, 102, 241, 0.28) !important;
+}
+
+/* ── 11) DOWNLOAD SUMMARY BUTTON (bg-purple-50 text-purple-600 border-purple-100) ── */
+html.dark button.bg-purple-50.text-purple-600 {
+  background-color: rgba(124, 58, 237, 0.18) !important;
+  color: #d8b4fe !important;
+  /* purple-300 */
+  border-color: rgba(124, 58, 237, 0.3) !important;
+}
+
+html.dark button.bg-purple-50.text-purple-600:hover {
+  background-color: rgba(124, 58, 237, 0.28) !important;
+}
+
+/* ── 12) PLAY VIDEO BUTTON (bg-green-100 text-green-700 rounded-full) ── */
+html.dark button.bg-green-100.text-green-700 {
+  background-color: rgba(21, 128, 61, 0.2) !important;
+  color: #86efac !important;
+}
+
+html.dark button.bg-green-100.text-green-700:hover {
+  background-color: rgba(21, 128, 61, 0.3) !important;
+}
+
+/* ── 13) DOWNLOAD VIDEO BUTTON (bg-gray-100 text-gray-700 rounded-full) ── */
+html.dark button.bg-gray-100.text-gray-700 {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark button.bg-gray-100.text-gray-700:hover {
+  background-color: #334155 !important;
+}
+
+/* ── 14) DELETE RECORDING BUTTON (bg-red-100 text-red-700 rounded-full) ── */
+html.dark button.bg-red-100.text-red-700 {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+  color: #fca5a5 !important;
+}
+
+html.dark button.bg-red-100.text-red-700:hover {
+  background-color: rgba(220, 38, 38, 0.28) !important;
+}
+
+/* ── 15) SUCCESS CHECKMARK TEXT in Transcript column (text-green-600 font-bold) ── */
+html.dark .text-green-600.font-bold {
+  color: #4ade80 !important;
+}
+
+/* green-400 */
+
+/* ── 16) "Processing..." text (text-orange-500) ── */
+html.dark .text-orange-500 {
+  color: #fb923c !important;
+}
+
+/* ── 17) Recordings table container (bg-white rounded table) ── */
+html.dark table.min-w-full.bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark .overflow-auto.custom-scrollbar.flex-1.rounded-lg.border.border-gray-200 {
+  border-color: #1e293b !important;
+}
+
+/* ── 18) RECORDING TABLE HEADER (bg-gray-50 sticky) ── */
+/* Already covered by bg-gray-50 rule → #1e293b */
+
+/* ── 19) RECORDING TABLE ROWS hover (hover:bg-gray-50) ── */
+html.dark tr.hover\:bg-gray-50:hover {
+  background-color: rgba(99, 102, 241, 0.06) !important;
+}
+
+/* ── 20) "Not Available" text and dash placeholder ── */
+html.dark .text-gray-300 {
+  color: #475569 !important;
+}
+
+/* ── 21) Upload module outer container (bg-white p-6 rounded-xl shadow-lg w-full h-full) ── */
+/* Handled generally by .bg-white.p-6.rounded-xl.shadow-lg rule above ✅ */
+
+/* ── 22) MEETING SCHEDULE title (text-gray-800) ── */
+html.dark h3.text-xl.font-bold.text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark h2.text-2xl.font-bold.text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark h3.text-xl.font-bold.text-gray-800.mb-4 {
+  color: #f1f5f9 !important;
+}
+
+/* ==========================================================================
+   DOCUMENT MODULE — FOLDER STYLE LAYOUT
+   Covers: DocumentProjectCard, View Modal, ZIP download
+   Dark-mode compatible via CSS variable tokens
+   ========================================================================== */
+
+/* ────────────────────────────
+   PROJECTS GRID (3-column)
+   ──────────────────────────── */
+.doc-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .doc-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── When no projects → span full grid width ── */
+.doc-projects-grid>.col-span-full,
+.doc-projects-grid>div[class*="bg-white"][class*="rounded-xl"][class*="p-12"] {
+  grid-column: 1 / -1;
+}
+
+/* ────────────────────────────
+   FOLDER CARD (outer shell)
+   ──────────────────────────── */
+.doc-folder-card {
+  border-radius: 14px;
+  border: 1.5px solid var(--border-color, #e5e7eb);
+  background: var(--bg-card, #ffffff);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+  /* Flex column so body stretches to fill equal grid cell height */
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.doc-folder-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  transform: translateY(-3px);
+}
+
+/* ── Folder Tab (the "tab" at the top of the card) ── */
+.doc-folder-tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px 10px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border-bottom: 1.5px solid var(--border-color, #e5e7eb);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+html.dark .doc-folder-tab {
+  background: linear-gradient(135deg, #1e243a 0%, #1a2540 100%);
+  border-bottom-color: #334155;
+}
+
+.doc-folder-tab-inner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.doc-folder-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.doc-folder-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  letter-spacing: -0.01em;
+}
+
+/* ── Status Badge ── */
+.doc-status-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* ── Card Body ── */
+.doc-folder-body {
+  padding: 14px 18px 16px;
+  background: var(--bg-card, #ffffff);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+html.dark .doc-folder-body {
+  background: var(--bg-card, #1e293b);
+}
+
+/* ── Meta row (TL, Start, Due) ── */
+.doc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--text-secondary, #6b7280);
+  margin-bottom: 8px;
+}
+
+.doc-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Description ── */
+.doc-overview {
+  font-size: 0.82rem;
+  color: var(--text-secondary, #6b7280);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* ── Documents Section ── */
+.doc-section {
+  border-top: 1.5px dashed var(--border-color, #d1d5db);
+  padding-top: 12px;
+  margin-top: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-section-header {
+  margin-bottom: 10px;
+}
+
+.doc-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* ── Actions Row (Upload + View buttons) ── */
+.doc-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  /* CENTER both buttons */
+  width: 100%;
+  /* Push buttons to bottom of card */
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ── Shared button base ── */
+.doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.doc-btn:active {
+  transform: scale(0.97);
+}
+
+/* Upload Button — solid primary BLUE */
+.doc-btn-upload {
+  background: #4f46e5;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+  width: 100%;
+  justify-content: center;
+}
+
+.doc-btn-upload:hover:not(:disabled) {
+  background: #4338ca;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.38);
+}
+
+.doc-btn-upload:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* View Button — soft lavender / outlined style (matching reference) */
+.doc-btn-view {
+  background: #ede9fe;
+  color: #4f46e5;
+  border: 1.5px solid #c4b5fd;
+  box-shadow: none;
+  position: relative;
+  width: 100%;
+  justify-content: center;
+}
+
+.doc-btn-view:hover {
+  background: #ddd6fe;
+  border-color: #a78bfa;
+  box-shadow: none;
+}
+
+/* Dark mode for View button */
+html.dark .doc-btn-view {
+  background: rgba(79, 70, 229, 0.15);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+html.dark .doc-btn-view:hover {
+  background: rgba(79, 70, 229, 0.25);
+  border-color: rgba(99, 102, 241, 0.55);
+}
+
+/* Count badge on View button */
+.doc-count-badge {
+  background: #4f46e5;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   VIEW DOCUMENTS MODAL
+   ========================================================================== */
+.doc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+
+.doc-modal {
+  background: var(--bg-card, #ffffff);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 660px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-color, #e5e7eb);
+  overflow: hidden;
+  animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .doc-modal {
+  background: var(--bg-card, #1e293b);
+  border-color: #334155;
+}
+
+/* ── Modal Header ── */
+.doc-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  flex-shrink: 0;
+}
+
+html.dark .doc-modal-header {
+  background: linear-gradient(135deg, #1e243a 0%, #1a2540 100%);
+  border-bottom-color: #334155;
+}
+
+.doc-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  margin: 0;
+}
+
+.doc-modal-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: none;
+  color: var(--text-secondary, #6b7280);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.doc-modal-close:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+/* ── ZIP Bar ── */
+.doc-modal-zip-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: var(--bg-card-soft, #f9fafb);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  flex-shrink: 0;
+}
+
+html.dark .doc-modal-zip-bar {
+  background: #1a2540;
+  border-bottom-color: #334155;
+}
+
+.doc-zip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.doc-zip-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.doc-zip-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.doc-zip-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* ── Modal Body (scrollable) ── */
+.doc-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+  scroll-behavior: smooth;
+}
+
+.doc-modal-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.doc-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.doc-modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-color, #d1d5db);
+  border-radius: 99px;
+}
+
+/* ── Empty State ── */
+.doc-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.doc-empty-text {
+  font-size: 0.9rem;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* ==========================================================================
+   USER GROUP (inside modal)
+   ========================================================================== */
+.doc-user-group {
+  background: var(--bg-card-soft, #f9fafb);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+html.dark .doc-user-group {
+  background: #1a2540;
+  border-color: #334155;
+}
+
+/* ── User Label Bar ── */
+.doc-user-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #eef2ff 0%, #f8faff 100%);
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+html.dark .doc-user-label {
+  background: linear-gradient(90deg, #1e243a 0%, #1a2843 100%);
+  border-bottom-color: #334155;
+}
+
+.doc-user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.doc-user-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  flex: 1;
+}
+
+.doc-user-count {
+  font-size: 0.72rem;
+  color: var(--text-muted, #9ca3af);
+  background: rgba(79, 70, 229, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ── File List inside user group ── */
+.doc-files-list {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Single File Row ── */
+.doc-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+html.dark .doc-file-row {
+  background: var(--bg-card, #1e293b);
+  border-color: #334155;
+}
+
+.doc-file-row:hover {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.08);
+}
+
+/* ── File Info (icon + name + date) ── */
+.doc-file-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.doc-file-icon {
+  flex-shrink: 0;
+}
+
+.doc-file-meta {
+  overflow: hidden;
+  flex: 1;
+}
+
+.doc-file-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.doc-file-date {
+  font-size: 0.7rem;
+  color: var(--text-muted, #9ca3af);
+  margin: 0;
+}
+
+/* ── File Action Buttons ── */
+.doc-file-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.doc-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.doc-file-btn-view {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+
+.doc-file-btn-view:hover {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+html.dark .doc-file-btn-view {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+}
+
+html.dark .doc-file-btn-view:hover {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.doc-file-btn-dl {
+  background: rgba(5, 150, 105, 0.1);
+  color: #059669;
+}
+
+.doc-file-btn-dl:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+html.dark .doc-file-btn-dl {
+  background: rgba(5, 150, 105, 0.15);
+  color: #34d399;
+}
+
+html.dark .doc-file-btn-dl:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+.doc-file-btn-del {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+.doc-file-btn-del:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+html.dark .doc-file-btn-del {
+  background: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+}
+
+html.dark .doc-file-btn-del:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   RESPONSIVE TWEAKS
+   ========================================================================== */
+@media (max-width: 480px) {
+  .doc-modal {
+    max-height: 92vh;
+    border-radius: 12px;
+  }
+
+  .doc-file-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .doc-file-actions {
+    width: 100%;
+  }
+
+  .doc-file-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   DARK MODE CONSISTENCY FIX – v2 (Full Pass)
+   ID: dark-theme-consistency-fix-v1
+   Targets:
+     1) Leave page – Request Time Off popup, Leave Cards, Leave Records popup,
+        Leave table headers
+     2) Announcements – Audience badge fix
+     3) AddEmployee – Add New Employee & Add New Admin popup inputs
+     4) EOD Text Reports – search/filter bar & pagination
+     5) Profile – top card
+     6) Settings / Accessibility – Display Theme section & Idle/Break settings
+   Rules:
+     • Only html.dark scope
+     • Never touch landing page
+     • Never touch light theme
+============================================================================ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   1A) REQUEST TIME OFF POPUP – Admin & Employee Leave Pages
+   The modal uses: bg-white rounded-2xl shadow-xl ...
+   Header uses bg-slate-50 · Footer uses bg-slate-50
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Main modal container */
+html.dark .fixed.inset-0.bg-black\/50.z-\[70\] .bg-white.rounded-2xl,
+html.dark .fixed.inset-0.bg-black\/50.z-50 .bg-white.rounded-2xl {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+/* Modal header (bg-slate-50 top strip that contains "Request Time Off") */
+html.dark .bg-white.rounded-2xl .flex.justify-between.items-center.p-6.border-b.bg-slate-50,
+html.dark .bg-white.rounded-2xl .flex.justify-between.items-center.p-6.border-b {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.rounded-2xl .flex.justify-between.items-center.p-6.border-b h3 {
+  color: #f1f5f9 !important;
+}
+
+/* All labels inside the leave modal */
+html.dark .bg-white.rounded-2xl label {
+  color: #cbd5e1 !important;
+}
+
+/* Note text inside modal (text-slate-500 / text-xs) */
+html.dark .bg-white.rounded-2xl .text-slate-500,
+html.dark .bg-white.rounded-2xl .text-xs.text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Footer strip (bg-slate-50, contains Submit Request button) */
+html.dark .bg-white.rounded-2xl .p-6.border-t.bg-slate-50 {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* Scrollable body of the modal */
+html.dark .bg-white.rounded-2xl .p-6.space-y-4 {
+  background-color: #1e293b !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   1B) LEAVE SUMMARY CARDS (Annual Leave / Unpaid Leave circular cards)
+   Used in both Admin Leave.jsx and Employee Leave.jsx
+   Card uses: bg-white p-4 rounded-xl shadow-sm border border-slate-100 min-w-[...]
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html.dark .flex.items-center.gap-4.bg-white.p-4.rounded-xl.shadow-sm.border {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .flex.items-center.gap-4.bg-white.p-4.rounded-xl.shadow-sm.border .text-gray-800,
+html.dark .flex.items-center.gap-4.bg-white.p-4.rounded-xl.shadow-sm.border h4,
+html.dark .flex.items-center.gap-4.bg-white.p-4.rounded-xl.shadow-sm.border span {
+  color: #f1f5f9 !important;
+}
+
+html.dark .flex.items-center.gap-4.bg-white.p-4.rounded-xl.shadow-sm.border .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Admin leave summary strip (bg-slate-50 rounded-xl) */
+html.dark .flex.flex-wrap.items-center.gap-4.mb-8.p-4.bg-slate-50.rounded-xl {
+  background-color: #1a2540 !important;
+  border-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   1C) ADMIN LEAVE RECORDS POPUP
+   The popup uses: bg-white rounded-2xl shadow-2xl (z-50)
+   Header: bg-slate-50 rounded-t-2xl
+   Table thead: bg-slate-50 sticky top-0
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Top header band of the admin leave records popup */
+html.dark .p-5.border-b.flex.justify-between.items-center.bg-slate-50.rounded-t-2xl {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .p-5.border-b.flex.justify-between.items-center.bg-slate-50.rounded-t-2xl h3 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .p-5.border-b.flex.justify-between.items-center.bg-slate-50.rounded-t-2xl p {
+  color: #94a3b8 !important;
+}
+
+/* Admin leave table header (thead) */
+html.dark thead.bg-slate-50.border-b,
+html.dark .bg-slate-50.border-b.text-xs.text-slate-600.font-bold.uppercase.tracking-wider.sticky {
+  background-color: #0f172a !important;
+}
+
+html.dark thead.bg-slate-50.border-b th,
+html.dark .bg-slate-50.border-b.text-xs.text-slate-600.font-bold.uppercase.tracking-wider th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   1D) EMPLOYEE LEAVE REQUEST TABLE – header row
+   Both Admin Leave.jsx and Employee Leave.jsx:
+   The thead tr uses: bg-slate-50 border-b text-slate-600 text-xs font-bold uppercase tracking-wider
+   Employee page uses: text-gray-500 border-b text-sm (no bg class → inherits)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Admin leave page table header row */
+html.dark tr.bg-slate-50.border-b.text-slate-600 {
+  background-color: #0f172a !important;
+}
+
+html.dark tr.bg-slate-50.border-b.text-slate-600 th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+/* Employee leave page – "All Leaves Requests" section header strip with Apply Leave button */
+html.dark .p-6.border-b.border-slate-100.flex.justify-between.items-center.bg-slate-50\/50 {
+  background-color: #1a2540 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .p-6.border-b.border-slate-100.flex.justify-between.items-center.bg-slate-50\/50 h3 {
+  color: #f1f5f9 !important;
+}
+
+/* General: Force any thead inside a bg-white table to be dark */
+html.dark .bg-white.rounded-2xl.shadow-sm.border thead tr {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-sm.border thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+/* Employee Leave page - the "All Leaves Requests" header table row (text-gray-500) */
+html.dark .overflow-x-auto tr.text-gray-500.border-b.text-sm {
+  background-color: #0f172a !important;
+}
+
+html.dark .overflow-x-auto tr.text-gray-500.border-b.text-sm th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+/* Close button on popup (bg-slate-200 hover) */
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   2) ANNOUNCEMENTS – "Public (All Users)" Audience Badge
+   Badge uses: bg-primary-100 text-primary-800 text-xs font-semibold px-2 py-1 rounded-full
+   In dark mode the primary-100 / primary-800 combo is almost invisible.
+   Fix: make it look like the light theme badge (keep light purple style).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html.dark .bg-primary-100.text-primary-800 {
+  background-color: rgba(99, 102, 241, 0.20) !important;
+  color: #a5b4fc !important;
+  border: 1px solid rgba(99, 102, 241, 0.35) !important;
+}
+
+/* Audience dropdown container (bg-white border with audience choices) */
+html.dark .w-full.p-2.border.rounded.bg-white.cursor-pointer {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Audience dropdown list */
+html.dark .absolute.top-full.left-0.w-full.mt-1.bg-white.border.rounded.shadow-lg.z-10 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .absolute.top-full.left-0.w-full.mt-1.bg-white.border.rounded.shadow-lg.z-10 div {
+  color: #cbd5e1 !important;
+}
+
+html.dark .absolute.top-full.left-0.w-full.mt-1.bg-white.border.rounded.shadow-lg.z-10 div:hover,
+html.dark .absolute.top-full.left-0.w-full.mt-1.bg-white.border.rounded.shadow-lg.z-10 div.bg-primary-50 {
+  background-color: #263349 !important;
+}
+
+/* Announcements Create panel (bg-gray-50 p-5 rounded) */
+html.dark .p-5.border.rounded-lg.bg-gray-50.space-y-4 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .p-5.border.rounded-lg.bg-gray-50.space-y-4 h3,
+html.dark .p-5.border.rounded-lg.bg-gray-50.space-y-4 label {
+  color: #cbd5e1 !important;
+}
+
+/* Announcement card (bg-blue-50 / bg-red-50 / bg-green-50) text override */
+html.dark .p-5.rounded-lg.border.shadow-sm .text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .p-5.rounded-lg.border.shadow-sm .text-gray-600,
+html.dark .p-5.rounded-lg.border.shadow-sm .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .p-5.rounded-lg.border.shadow-sm .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   3) ADD NEW EMPLOYEE & ADD NEW ADMIN POPUPS
+   FormModal: bg-white rounded-2xl shadow-2xl
+   Header: bg-gray-50
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* FormModal wrapper */
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-2xl.shadow-2xl {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* FormModal header strip (bg-gray-50) */
+html.dark .bg-white.rounded-2xl.shadow-2xl .bg-gray-50.p-4.flex.justify-between.items-center.border-b {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-2xl .bg-gray-50.p-4.flex.justify-between.items-center.border-b h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Labels inside Add Employee / Add Admin modals */
+html.dark .bg-white.rounded-2xl.shadow-2xl label.text-xs.font-semibold {
+  color: #94a3b8 !important;
+}
+
+/* All inputs/selects inside AddEmployee/AddAdmin modal */
+html.dark .bg-white.rounded-2xl.shadow-2xl input[type="text"],
+html.dark .bg-white.rounded-2xl.shadow-2xl input[type="email"],
+html.dark .bg-white.rounded-2xl.shadow-2xl input[type="password"],
+html.dark .bg-white.rounded-2xl.shadow-2xl input[type="number"],
+html.dark .bg-white.rounded-2xl.shadow-2xl select,
+html.dark .bg-white.rounded-2xl.shadow-2xl textarea {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-2xl input::placeholder,
+html.dark .bg-white.rounded-2xl.shadow-2xl textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* cancel button in the modal footer */
+html.dark .bg-white.rounded-2xl.shadow-2xl button.px-4.py-2.border.rounded-lg.text-gray-600 {
+  color: #94a3b8 !important;
+  border-color: #475569 !important;
+  background-color: transparent !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-2xl button.px-4.py-2.border.rounded-lg.text-gray-600:hover {
+  background-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   4) EOD TEXT REPORTS – Filters Header bar & Pagination footer
+   AdminTextReports.jsx
+   Filter bar: bg-gray-50/50 (actually computed as a gray strip)
+   Pagination: bg-gray-50/30
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Filter header bar */
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Search input in the filter bar (no type specified, just text) */
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 input {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 input::placeholder {
+  color: #64748b !important;
+}
+
+/* Date input & Status select in filter bar */
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 input[type="date"],
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 select {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* Search icon color */
+html.dark .p-4.border-b.border-gray-100.bg-gray-50\/50 .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+/* Pagination footer (bg-gray-50/30) */
+html.dark .p-4.border-t.border-gray-100.flex.justify-between.items-center.bg-gray-50\/30 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .p-4.border-t.border-gray-100.flex.justify-between.items-center.bg-gray-50\/30 span,
+html.dark .p-4.border-t.border-gray-100.flex.justify-between.items-center.bg-gray-50\/30 span span {
+  color: #cbd5e1 !important;
+}
+
+/* Prev/Next buttons in pagination */
+html.dark .p-4.border-t.border-gray-100.flex.justify-between.items-center.bg-gray-50\/30 button {
+  background-color: #263050 !important;
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .p-4.border-t.border-gray-100.flex.justify-between.items-center.bg-gray-50\/30 button:hover:not(:disabled) {
+  background-color: #334155 !important;
+}
+
+/* EOD table employee name and email text */
+html.dark .font-semibold.text-gray-900.text-sm {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-xs.text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   5) PROFILE PAGE – Profile Top Card (highlighted section)
+   Admin Profile.jsx & Employee Profile.jsx
+   Card: bg-gradient-to-r from-red-50 to-orange-50 (admin) or from-blue-50 (employee)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Admin profile header card */
+html.dark [class*="bg-gradient-to-r"][class*="from-red-50"] {
+  background: linear-gradient(to right, #1e1a2e, #2c1a1a) !important;
+  border-color: #475569 !important;
+}
+
+/* Employee profile header card */
+html.dark [class*="bg-gradient-to-r"][class*="from-blue-50"],
+html.dark [class*="bg-gradient-to-r"][class*="from-indigo-50"] {
+  background: linear-gradient(to right, #1a1e2e, #1a2535) !important;
+  border-color: #475569 !important;
+}
+
+/* Name text inside profile card */
+html.dark .text-3xl.font-bold.text-gray-900.tracking-tight {
+  color: #f1f5f9 !important;
+}
+
+/* Role text (text-red-600 / text-indigo-600) – keep readable */
+html.dark .text-red-600.text-lg.mt-1,
+html.dark .text-indigo-600.text-lg.mt-1 {
+  color: #fca5a5 !important;
+}
+
+/* Profile main bg (bg-gray-50 min-h-screen p-4) */
+html.dark .min-h-screen.bg-gray-50.p-4 {
+  background-color: var(--bg-page) !important;
+}
+
+/* Header border + title */
+html.dark .pb-2.border-b.border-gray-200 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-3xl.font-extrabold.text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+/* Personal details card */
+html.dark .bg-white.border.border-gray-100.shadow-lg.rounded-xl.p-6 {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+/* Detail labels */
+html.dark .font-medium.text-gray-500.w-32 {
+  color: #94a3b8 !important;
+}
+
+/* Detail values */
+html.dark .text-gray-800.font-semibold {
+  color: #f1f5f9 !important;
+}
+
+/* Skill tags */
+html.dark .bg-indigo-100.text-indigo-700.px-3.py-1 {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+  color: #a5b4fc !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+/* disabled role box */
+html.dark .bg-gray-100.cursor-not-allowed {
+  background-color: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+/* Photo menu dropdown */
+html.dark .bg-white.rounded-lg.shadow-xl.border.border-gray-100.z-50 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.rounded-lg.shadow-xl.border.border-gray-100.z-50 button {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-white.rounded-lg.shadow-xl.border.border-gray-100.z-50 button:hover {
+  background-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   6) SETTINGS – Accessibility Page
+   AccessibilityPreferences.jsx
+   A) Banner: bg-gradient-to-r from-indigo-100 to-purple-100 (covered by dark-banner already)
+   B) Accessibility + Advanced settings outer card: bg-white shadow-xl rounded-3xl p-10
+   C) DarkModeToggle section (already uses CSS vars inline – but outer card needs help)
+   D) Idle Time & Break Settings: bg-gray-50 p-4 rounded-xl border
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Banner text in dark mode */
+html.dark .dark-banner .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+/* Tab buttons in banner (inactive: bg-white text-gray-800 border) */
+html.dark .dark-banner button.bg-white {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .dark-banner button.bg-white:hover {
+  background-color: #334155 !important;
+}
+
+/* Accessibility & Advanced Settings main card (bg-white shadow-xl rounded-3xl) */
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10 {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+  color: var(--text-primary) !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10 h2 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10 .text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10 .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* DarkModeToggle section (the outer border rounded-2xl) – already uses inline vars */
+/* The inactive Light Mode card in dark mode (bg-gray-50 border-gray-200) */
+html.dark .bg-white.shadow-xl.rounded-3xl button.border-gray-200.bg-gray-50 {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl button.border-gray-200.bg-gray-50:hover {
+  background-color: #263349 !important;
+  border-color: #6366f1 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl button.border-gray-200.bg-gray-50 .text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+/* Idle & Break settings cards (bg-gray-50 p-4 rounded-xl border) */
+html.dark .bg-gray-50.p-4.rounded-xl.border {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-gray-50.p-4.rounded-xl.border label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-gray-50.p-4.rounded-xl.border p {
+  color: #94a3b8 !important;
+}
+
+/* time inputs inside idle settings */
+html.dark input[type="time"] {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* number input for idle timeout */
+html.dark input[type="number"] {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark input[type="number"]::placeholder {
+  color: #64748b !important;
+}
+
+/* "to" span between time inputs */
+html.dark .bg-gray-50.p-4.rounded-xl.border span {
+  color: #94a3b8 !important;
+}
+
+/* border-t section separator */
+html.dark .mt-12.pt-10.border-t.border-gray-100 {
+  border-color: #334155 !important;
+}
+
+/* Application Settings & System Settings panels */
+html.dark .p-6.bg-gray-50.rounded-xl.border h3 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .p-6.bg-gray-50.rounded-xl.border ul.space-y-3.text-gray-700 li {
+  color: #cbd5e1 !important;
+}
+
+/* Advanced Settings page outer card */
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10.border.border-gray-100.relative {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+/* Row component label text */
+html.dark .bg-white.shadow-xl.rounded-3xl .space-y-10.text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   GLOBAL HOVER FIX: Force bg-slate-50 hover to remain dark
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html.dark .hover\:bg-slate-50:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+html.dark .hover\:bg-slate-100:hover {
+  background-color: #334155 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   EMPLOYEE LEAVE TABLE – main leave request section (outside main page wrapper)
+   The section uses bg-white.rounded-2xl with table thead having no bg class
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* "All Leaves Requests" section – table thead row (no explicit bg, picks up body bg) */
+html.dark .bg-white.rounded-2xl.shadow-sm.border.border-slate-100 thead {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-sm.border.border-slate-100 thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.rounded-2xl.shadow-sm.border.border-slate-100 tbody tr:hover {
+  background-color: rgba(99, 102, 241, 0.06) !important;
+}
+
+/* Leave page bottom pagination (bg-white p-4 rounded-b-2xl) */
+html.dark .flex.justify-between.items-center.bg-white.p-4.rounded-b-2xl.border-t {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .flex.justify-between.items-center.bg-white.p-4.rounded-b-2xl.border-t button {
+  background-color: #263050 !important;
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .flex.justify-between.items-center.bg-white.p-4.rounded-b-2xl.border-t button:hover:not(:disabled) {
+  background-color: #334155 !important;
+}
+
+html.dark .flex.justify-between.items-center.bg-white.p-4.rounded-b-2xl.border-t span {
+  color: #94a3b8 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ADD EMPLOYEE PAGE – Outer page background & titles
+   AddEmployee.jsx uses: p-8 bg-gray-100 min-h-screen
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html.dark .p-8.bg-gray-100.min-h-screen {
+  background-color: var(--bg-page) !important;
+}
+
+html.dark .p-8.bg-gray-100.min-h-screen h1.text-3xl.font-bold.text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .p-8.bg-gray-100.min-h-screen h2.text-2xl.font-bold.text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* Employee list card (bg-white p-6 rounded-xl shadow-lg) */
+html.dark .bg-white.p-6.rounded-xl.shadow-lg {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg h3 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Employee/Admin table within the list card */
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table thead.bg-gray-50 {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table thead th {
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody.bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody tr:hover {
+  background-color: rgba(99, 102, 241, 0.06) !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-gray-900,
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-sm.font-medium.text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-gray-700,
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-sm.text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-gray-600,
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-sm.text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody .text-gray-400 {
+  color: #64748b !important;
+}
+
+/* Edit inline inputs within table rows */
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody input,
+html.dark .bg-white.p-6.rounded-xl.shadow-lg table tbody select {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LEAVE PAGE – Top-level page title and employee leave header
+   Employee Leave.jsx: p-8 max-w-7xl mx-auto space-y-8
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html.dark .p-8.max-w-7xl.mx-auto .text-3xl.font-bold.text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+/* Admin Leave page title */
+html.dark .text-3xl.font-bold.text-gray-800.mb-8 {
+  color: #f1f5f9 !important;
+}
+
+/* Admin Leave top summary bar (flex items-center gap-4 mb-8) */
+html.dark .flex.flex-col.sm\:flex-row.items-center.gap-4 input[type="date"] {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* Announcements main container: bg-white p-6 rounded-lg shadow */
+html.dark .bg-white.p-6.rounded-lg.shadow {
+  background-color: var(--bg-card) !important;
+}
+
+html.dark .bg-white.p-6.rounded-lg.shadow h2 {
+  color: #f1f5f9 !important;
+}
+
+/* Announcements inputs (title, message textarea) – outside popup */
+html.dark .bg-white.p-6.rounded-lg.shadow input.w-full.p-3.border.rounded,
+html.dark .bg-white.p-6.rounded-lg.shadow textarea.w-full.p-3.border.rounded {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .bg-white.p-6.rounded-lg.shadow input.w-full.p-3.border.rounded::placeholder,
+html.dark .bg-white.p-6.rounded-lg.shadow textarea.w-full.p-3.border.rounded::placeholder {
+  color: #64748b !important;
+}
+
+html.dark .bg-white.p-6.rounded-lg.shadow select.w-full.p-2.border.rounded {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* Notify Super Admin Modal (bg-gray-50 header) */
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl {
+  background-color: #1e293b !important;
+}
+
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl .bg-gray-50.px-6.py-4 {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl h3 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl input,
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl textarea,
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl select {
+  background-color: #263050 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl input::placeholder,
+html.dark .fixed.inset-0.z-50.flex.items-center.justify-center.bg-black\/50 .bg-white.rounded-xl textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* ============================================================================
+   DARK MODE FIX – PASS 3
+   Targets:
+     A) EOD Dashboard – employee name card (hardcoded bg-[#e0f2f1] teal)
+     B) AddEmployee / AddAdmin – inputs without explicit type attr (autoFill issue)
+     C) Accessibility – Display Theme section box border fix
+============================================================================ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   A) EOD Dashboard – Employee Card
+   The employee card header uses bg-[#e0f2f1] (hardcoded teal via Tailwind JIT)
+   and the body uses bg-[#e0f2f1]/30
+   The screenshot footer uses bg-[#f0fdf4] (light green)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Employee name header band (the teal strip with the name in UPPERCASE) */
+html.dark [class*="bg-[#e0f2f1]"] {
+  background-color: #1a2540 !important;
+  border-color: #334155 !important;
+}
+
+html.dark [class*="bg-[#e0f2f1]"] h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Screenshot card footer (the view/delete row under each screenshot) */
+html.dark [class*="bg-[#f0fdf4]"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark [class*="bg-[#f0fdf4]"] a {
+  color: #93c5fd !important;
+  border-color: #334155 !important;
+}
+
+html.dark [class*="bg-[#f0fdf4]"] a:hover {
+  color: #3b82f6 !important;
+}
+
+/* EOD outer page bg (bg-gray-50 min-h-screen p-6) */
+html.dark .bg-gray-50.min-h-screen.p-6 {
+  background-color: var(--bg-page) !important;
+}
+
+/* EOD header card (bg-white p-6 rounded-xl shadow-sm border border-gray-100) */
+html.dark .bg-gray-50.min-h-screen.p-6 .bg-white.p-6.rounded-xl {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-gray-50.min-h-screen.p-6 h1.text-2xl.font-bold.text-gray-900 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-gray-50.min-h-screen.p-6 p.text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* EOD tab toggle bar (bg-gray-100 p-1 rounded-lg) */
+html.dark .bg-gray-100.p-1.rounded-lg {
+  background-color: #263050 !important;
+}
+
+html.dark .bg-gray-100.p-1.rounded-lg button.text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-gray-100.p-1.rounded-lg button.bg-white {
+  background-color: #334155 !important;
+  color: #93c5fd !important;
+}
+
+/* EOD controls bar (bg-white p-4 rounded-xl shadow-sm) */
+html.dark .bg-gray-50.min-h-screen.p-6 .bg-white.p-4.rounded-xl {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-gray-50.min-h-screen.p-6 label.text-sm.font-medium.text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+/* EOD employee outer card (bg-white rounded-xl shadow-sm border border-gray-200) */
+html.dark .bg-white.rounded-xl.shadow-sm.border.border-gray-200.overflow-hidden {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+/* EOD screenshot individual card (bg-white p-2 rounded-lg shadow-sm border border-gray-100) */
+html.dark .bg-white.p-2.rounded-lg.shadow-sm.border.border-gray-100 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Screenshot timestamp (text-xs text-gray-600) */
+html.dark .text-xs.text-gray-600.mb-2.font-medium {
+  color: #94a3b8 !important;
+}
+
+/* Screenshot thumbnail bg (bg-blue-50) */
+html.dark .bg-blue-50.relative.overflow-hidden.rounded-md {
+  background-color: #1a2540 !important;
+}
+
+/* Empty state in EOD */
+html.dark .bg-white.rounded-xl.border.border-gray-200.text-gray-500 {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   B) ADD EMPLOYEE / ADD ADMIN – Input visibility fix
+   Root cause: inputs without explicit type="" attribute don't match
+   input[type="text"]. We must target all <input> elements inside the modal.
+   FormModal inner div: bg-white.rounded-2xl.shadow-2xl.w-full.max-w-lg.overflow-hidden
+   The scrollable body div: p-6.overflow-y-auto.custom-scrollbar
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Target ALL inputs inside the FormModal container (more permissive selector) */
+html.dark .max-w-lg.overflow-hidden input,
+html.dark .max-w-lg.overflow-hidden select,
+html.dark .max-w-lg.overflow-hidden textarea {
+  background-color: #1a2540 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .max-w-lg.overflow-hidden input::placeholder,
+html.dark .max-w-lg.overflow-hidden textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* Also target the modal's scrollable body specifically */
+html.dark .p-6.overflow-y-auto.custom-scrollbar input,
+html.dark .p-6.overflow-y-auto.custom-scrollbar select,
+html.dark .p-6.overflow-y-auto.custom-scrollbar textarea {
+  background-color: #1a2540 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .p-6.overflow-y-auto.custom-scrollbar input::placeholder,
+html.dark .p-6.overflow-y-auto.custom-scrollbar textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* Label text inside the form modal body */
+html.dark .p-6.overflow-y-auto.custom-scrollbar label {
+  color: #94a3b8 !important;
+}
+
+/* The "Reset Password" header button in the modal */
+html.dark .max-w-lg.overflow-hidden .flex.items-center.gap-2.shrink-0 button {
+  background-color: #263050 !important;
+  color: #cbd5e1 !important;
+  border-color: #475569 !important;
+}
+
+/* Autofill override – browsers often inject their own background on autofill */
+html.dark .max-w-lg.overflow-hidden input:-webkit-autofill,
+html.dark .max-w-lg.overflow-hidden input:-webkit-autofill:hover,
+html.dark .max-w-lg.overflow-hidden input:-webkit-autofill:focus,
+html.dark .p-6.overflow-y-auto.custom-scrollbar input:-webkit-autofill,
+html.dark .p-6.overflow-y-auto.custom-scrollbar input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1a2540 inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   C) ACCESSIBILITY – Display Theme section
+   The DarkModeToggle component uses:
+   - Outer border-box: border.border-gray-200.rounded-2xl.overflow-hidden
+   - The light mode "inactive" button in dark mode was still rendering light
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The outer border container of the Display Theme widget */
+html.dark .border.border-gray-200.rounded-2xl.overflow-hidden {
+  border-color: #334155 !important;
+  background-color: var(--bg-card) !important;
+}
+
+/* The "Currently using Light/Dark Mode" footer row */
+html.dark .px-5.py-3.border-t.border-gray-100.flex.items-center.gap-2 {
+  background-color: var(--bg-card) !important;
+  border-color: #334155 !important;
+}
+
+/* Mode card grid wrapper */
+html.dark .p-5.grid.grid-cols-2.gap-4 {
+  background-color: var(--bg-card) !important;
+}
+
+/* Inactive Light Mode button in dark mode (bg-gray-50 + hover) */
+html.dark button.border-gray-200.bg-gray-50.hover\:border-gray-300.hover\:bg-gray-100 {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+html.dark button.border-gray-200.bg-gray-50.hover\:border-gray-300.hover\:bg-gray-100:hover {
+  background-color: #263349 !important;
+  border-color: #6366f1 !important;
+}
+
+/* "Light Mode" label on the light card when in dark mode */
+html.dark .text-sm.font-semibold.text-gray-600 {
+  color: #94a3b8 !important;
+}
+
+/* Sun icon wrapper circle when in dark mode */
+html.dark .w-10.h-10.rounded-full.flex.items-center.justify-center.bg-gray-200 {
+  background-color: #334155 !important;
+}
+
+/* ============================================================================
+   DARK MODE FIX – PASS 4
+   Target: Settings / Accessibility → Display Theme Section
+   Root Cause: The header strip and card container use Tailwind GRADIENT classes
+   (bg-gradient-to-r from-slate-50 to-blue-50). These set background-IMAGE,
+   not background-color. To remove the light gradient we MUST set:
+     background-image: none !important;
+     background-color: <dark>;
+   without this, any background-color override is rendered BEHIND the gradient.
+   Also: inactive Light Mode button (bg-gray-50) needs the same treatment.
+============================================================================ */
+
+/* ── 1. Display Theme section HEADER strip (gradient "from-slate-50 to-blue-50") ── */
+html.dark [class*="from-slate-50"][class*="to-blue-50"],
+html.dark [class*="from-slate-50"] {
+  background-image: none !important;
+  background-color: var(--bg-card-soft, #1e293b) !important;
+  border-color: #334155 !important;
+}
+
+/* Text inside the header strip */
+html.dark [class*="from-slate-50"] p.font-semibold,
+html.dark [class*="from-slate-50"] p {
+  color: #f1f5f9 !important;
+}
+
+html.dark [class*="from-slate-50"] p.text-xs {
+  color: #94a3b8 !important;
+}
+
+/* ── 2. Mode cards grid (p-5 grid grid-cols-2 gap-4) – wrapper background ── */
+html.dark .p-5.grid.grid-cols-2.gap-4 {
+  background-color: var(--bg-card, #1e293b) !important;
+  background-image: none !important;
+}
+
+/* ── 3. Inactive Light Mode card (bg-gray-50 border-gray-200 in dark mode) ── */
+/*    This button renders "Light Mode" choice when dark mode is ACTIVE.          */
+html.dark button[class*="bg-gray-50"],
+html.dark button.bg-gray-50 {
+  background-image: none !important;
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+html.dark button[class*="bg-gray-50"]:hover,
+html.dark button.bg-gray-50:hover {
+  background-color: #263349 !important;
+  border-color: #6366f1 !important;
+}
+
+/* Text label ("Light Mode") on inactive card */
+html.dark button[class*="bg-gray-50"] span.text-sm.font-semibold {
+  color: #94a3b8 !important;
+}
+
+/* ── 4. ACTIVE Dark Mode card (bg-indigo-950 border-indigo-500) — keep as-is ── */
+/*    Already looks correct in screenshot, just ensure text is white.            */
+html.dark button[class*="bg-indigo-950"] span.text-sm.font-semibold {
+  color: #a5b4fc !important;
+}
+
+/* ── 5. Status footer row ("Currently using Dark Mode. Theme is saved...") ── */
+html.dark .px-5.py-3.border-t.border-gray-100 {
+  background-color: var(--bg-card, #1e293b) !important;
+  background-image: none !important;
+  border-color: #334155 !important;
+}
+
+html.dark .px-5.py-3.border-t.border-gray-100 p {
+  color: #94a3b8 !important;
+}
+
+html.dark .px-5.py-3.border-t.border-gray-100 p strong {
+  color: #f1f5f9 !important;
+}
+
+/* ── 6. Outer border-box of the entire DarkModeToggle widget ── */
+html.dark .border.border-gray-200.rounded-2xl.overflow-hidden {
+  background-color: var(--bg-card, #1e293b) !important;
+  background-image: none !important;
+  border-color: #334155 !important;
+}
+
+/* ── 7. Top-level AccessibilityPage card (bg-white shadow-xl rounded-3xl p-10 border border-gray-100) ── */
+/*    The outer white card that wraps ALL accessibility content                   */
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10.border.border-gray-100 {
+  background-color: var(--bg-card, #1e293b) !important;
+  background-image: none !important;
+  border-color: #334155 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10.border.border-gray-100 h2 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-white.shadow-xl.rounded-3xl.p-10.border.border-gray-100 p {
+  color: #cbd5e1 !important;
+}
+
+/* The divider between accessibility rows and idle settings */
+html.dark .border-t.border-gray-100 {
+  border-color: #334155 !important;
+}
+
+/* "Idle Time & Break Settings (Company Wide)" heading */
+html.dark h2.text-xl.font-bold.flex.items-center.gap-2.text-gray-800 {
+  color: #f1f5f9 !important;
+}
+
+/* =========================================
+   CHAT & GROUP MODAL FIXES
+   ========================================= */
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #334155 !important;
+}
+
+html.dark .disabled\:bg-gray-400:disabled {
+  background-color: #334155 !important;
+  color: #94a3b8 !important;
+}
+
+/* ============================================================================
+   CASHFREE POPUP FORCE CENTER FIX
+   Restoring native centering which gets broken by Tailwind CSS preflights.
+============================================================================ */
+
+/* The actual checkout popup container / iframe / dialog */
+#cf-checkout-modal,
+#cf-layout-container,
+#cashfree-iframe,
+div[id^="cashfree-"],
+div[class*="cashfree-"],
+dialog[open],
+form[id^="cf-"],
+iframe[src*="cashfree.com"] {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: auto !important;
+  /* Perfect vertical & horizontal centering */
+  transform: none !important;
+  /* Remove any buggy translates */
+  z-index: 2147483647 !important;
+}
+
+/* Ensure the full-screen dark overlay covers the viewport completely 
+   and is NOT centered like a tiny box */
+.cf-checkout-overlay,
+.cf-overlay,
+#cf-overlay,
+div[style*="z-index: 2147483646"],
+div[style*="z-index:2147483646"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 2147483646 !important;
+}
+
+/* ============================================================================
+   PROJECT DELETE BUTTON DARK MODE FIX
+   Target: Project Details Popup → Delete Button (bg-red-50 text-red-500)
+   Requirement: High visibility, contrast, and quality matching the Edit button.
+============================================================================ */
+html.dark button.bg-red-50.text-red-500,
+html.dark button.bg-red-50.text-red-600 {
+  background-color: #dc2626 !important; /* Solid red-600 for premium high-contrast look */
+  color: #ffffff !important; /* Crisp white text */
+  border-color: #dc2626 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+  transition: all 0.2s ease !important;
+}
+
+html.dark button.bg-red-50.text-red-500:hover,
+html.dark button.bg-red-50.text-red-600:hover {
+  background-color: #b91c1c !important; /* Darker red-700 on hover */
+  border-color: #b91c1c !important;
+  box-shadow: 0 6px 15px rgba(220, 38, 38, 0.4) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Ensure the border doesn't create a white ghost ring */
+html.dark button.bg-red-50.border-red-100,
+html.dark button.bg-red-50.border-red-200 {
+  border-color: transparent !important;
+}
+/* Live Caption Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fadeIn { animation: fadeIn 0.3s ease-out forwards; }
+@keyframes slideInBottom { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.slide-in-bottom { animation: slideInBottom 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ============================================================================
+   DARK MODE VISIBILITY FIXES — Issue #crm-dark-theme-visibility-fix-minimal
+   Scope: Sidebar "Logged in as", Clock/Attendance Popup, Meeting Header
+   Rule: Only applied inside html.dark — light mode is completely untouched.
+   NO layout / logic / functionality changes.
+============================================================================ */
+
+/* ── 1. SIDEBAR — "Logged in as:" label & email box ─────────────────────── */
+/* The label "Logged in as:" uses text-xs text-gray-300 inside the dark sidebar.
+   In dark mode the sidebar bg is #0f172a (very dark), so text-gray-300 (#d1d5db)
+   is actually readable, but the email box uses text-secondary which is
+   CSS-var --text-secondary = #94a3b8 (slate-400) — potentially low contrast
+   against the bg-primary-800 inner box. Override both for maximum clarity. */
+
+html.dark aside .text-gray-300 {
+  color: #cbd5f5 !important; /* soft lavender-white — high contrast on dark sidebar */
+  opacity: 0.9;
+}
+
+/* Email box: the div with bg-primary-800 class inside the sidebar bottom */
+html.dark aside .bg-primary-800 {
+  background-color: rgba(99, 102, 241, 0.15) !important; /* subtle indigo tint */
+  color: #ffffff !important; /* crisp white email text */
+  font-weight: 500 !important;
+  border: 1px solid rgba(99, 102, 241, 0.25) !important;
+}
+
+/* ── 2. CLOCK IN / OUT POPUP (FloatingNotification — attendance type) ────── */
+/* The attendance popup uses bg-white + border-gray-100 + text-gray-900.
+   html.dark already maps bg-white → bg-card (#1e293b) and text-gray-900 → #f1f5f9.
+   However the overall popup still blends into the dark UI.
+   We add a warm amber tint + stronger border to make it pop. */
+
+html.dark .fixed.top-6.right-6 > div.border.rounded-lg.shadow-lg {
+  background: rgba(30, 41, 59, 0.95) !important;   /* slate-800 near-opaque */
+  border-color: rgba(255, 193, 7, 0.5) !important;  /* amber border */
+  backdrop-filter: blur(6px) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Title text inside the popup */
+html.dark .fixed.top-6.right-6 h4 {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Message/body text inside the popup */
+html.dark .fixed.top-6.right-6 p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Icon wrapper circle */
+html.dark .fixed.top-6.right-6 .rounded-full.flex.items-center.justify-center {
+  background-color: rgba(255, 193, 7, 0.15) !important;
+  color: #facc15 !important;
+}
+
+/* Close button */
+html.dark .fixed.top-6.right-6 button {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ── 3. MEETING HEADER — Duration timer & People button ──────────────────── */
+/* /call/:id uses a bg-gray-800 header bar. The duration uses
+   bg-gray-700 + text-gray-300 (font-mono) and the People button uses
+   text-gray-300. Fix: raise brightness of both elements just enough. */
+
+/* Duration badge: bg-gray-700 + text-gray-300 */
+html.dark .bg-gray-700 {
+  background-color: rgba(55, 65, 81, 0.9) !important; /* keep near-original */
+}
+
+html.dark .text-gray-300 {
+  color: rgba(255, 255, 255, 0.85) !important; /* up from the default dim gray */
+}
+
+/* Meeting header top bar h1 title */
+html.dark .flex-none.h-14 h1 {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* "Live" label dot — already emerald-green, no change needed */
+/* Duration mono badge — covered by text-gray-300 fix above */
+
+/* People button count badge — uses bg-gray-700 text-[10px] */
+html.dark .flex-none.h-14 span.bg-gray-700 {
+  background-color: rgba(71, 85, 105, 0.85) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(100, 116, 139, 0.5) !important;
+}
+
+

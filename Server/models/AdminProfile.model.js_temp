@@ -1,0 +1,9 @@
+import { DataTypes } from 'sequelize';
+import sequelize from '../config/pgPool.js'; // Assuming sequelize instance is exported from here or similar
+
+// If sequelize instance is not in pgPool, I need to check where it is.
+// Checking server.js, it imports sequelize from './config/database.js' or similar?
+// Let's check where sequelize is initialized.
+// server.js: import sequelize from "./config/db.js"; (I need to verify this)
+
+// Let's check d:/crm-3/Server/config/db.js first to be sure.

@@ -1,0 +1,38 @@
+
+/**
+ * PATCH /api/eod/:id/status
+ * Update EOD Report Status
+ */
+export const updateEODStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+        const employeeEmail = req.user.email;
+
+        // Ensure status is valid if needed, or just trust frontend
+        if (!status) {
+            return res.status(400).json({ error: "Status is required" });
+        }
+
+        // Update query - ensure user owns the report for security
+        // Use employee_email check to ensure employees can only update their own reports
+        const query = `
+            UPDATE eod_reports 
+            SET status = $1 
+            WHERE id = $2 AND employee_email = $3
+            RETURNING *
+        `;
+        const values = [status, id, employeeEmail];
+
+        const result = await pool.query(query, values);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: "Report not found or unauthorized" });
+        }
+
+        res.json(result.rows[0]);
+    } catch (err) {
+        console.error("Update EOD Status Error:", err);
+        res.status(500).json({ error: "Server error" });
+    }
+};

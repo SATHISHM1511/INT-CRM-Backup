@@ -1,0 +1,15 @@
+ffmpeg-python
+deep-translator
+flask
+flask-socketio
+librosa
+scikit-learn
+openai-whisper
+flask-cors
+imageio-ffmpeg
+numpy
+werkzeug
+python-dotenv
+faster-whisper
+
+

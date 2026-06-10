@@ -1,0 +1,79 @@
+pipeline {
+    agent any
+
+    environment {
+        EC2_HOST = "172.31.49.221"
+        EC2_USER = "ubuntu"
+        REMOTE_DIR = "/home/ubuntu/crm/Server"
+    }
+
+    stages {
+      
+        stage(' Deploy Server via rsync') {
+            steps {
+                sshagent(['int-server-connection']) {
+                    sh '''
+                    echo " Syncing Server folder to EC2..."
+
+                    rsync -avz --delete \
+                      --exclude='.env' \
+                      --exclude='node_modules' \
+                      --exclude='uploads' \
+                      Server/ $EC2_USER@$EC2_HOST:$REMOTE_DIR/
+                    '''
+                }
+            }
+        }
+
+       stage(' Update server.js path') {
+            steps {
+                sshagent(['int-server-connection']) {
+                    sh '''
+                    ssh -o StrictHostKeyChecking=no $EC2_USER@$EC2_HOST "
+                    
+                    cd /home/ubuntu/crm/Server
+                    
+                    echo "Updating frontend path in server.js..."
+                    
+                    sed -i 's|path.join(__dirname, "../Client/frontend/dist")|path.join(__dirname, "../frontend-main")|g' server.js
+                    
+                    echo "Path updated"
+                    
+                    "
+                    '''
+                }
+            }
+        }
+
+        stage(' Install Dependencies & Restart') {
+            steps {
+                sshagent(['int-server-connection']) {
+                    sh '''
+                    ssh -o StrictHostKeyChecking=no $EC2_USER@$EC2_HOST "
+
+                    cd /home/ubuntu/crm/Server
+
+                    echo " Installing dependencies..."
+                    npm install && npm install node-schedule
+
+                    echo " Reloading PM2..."
+                    pm2 reload main-server || pm2 restart main-server
+
+                    echo "✅ Deployment completed successfully"
+
+                    "
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ CI/CD Pipeline executed successfully!'
+        }
+        failure {
+            echo '❌ CI/CD Pipeline failed!'
+        }
+    }
+}

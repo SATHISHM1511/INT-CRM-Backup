@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Global Color Palette */
+  --logo-teal: #00C7D9;
+  --logo-gold: #E0B445;
+  --logo-navy: #0E1A2E;
+  --logo-white: #F5F5F5;
+  --logo-black: #171717;
+
+  /* Semantic Colors */
+  --c1: #E0B445;
+  /* Gold/Highlight */
+  --c2: #00C7D9;
+  /* Primary Teal */
+  --c3: #32D3E8;
+  /* Lighter Teal */
+  --c4: #0E1A2E;
+  /* Navy Background */
+  --c5: rgba(0, 199, 217, 0.15);
+  /* Subtle Teal Overlay */
+
+  --bg-grad-1: #0E1A2E;
+  --bg-grad-2: #083845;
+
+  /* Text Colors */
+  --text-primary: #F5F5F5;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
+  --text-dark: #0E1A2E;
+
+  --card: rgba(14, 26, 46, 0.6);
+  /* Dark Glass */
+
+  /* Font */
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* Global Utility Classes */
+.page-gradient {
+  background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+}
+
+.glass-card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+}
+
+.glow-teal {
+  box-shadow: 0 0 20px rgba(0, 199, 217, 0.4);
+}
+
+.glow-gold {
+  box-shadow: 0 0 15px rgba(224, 180, 69, 0.3);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--c2), var(--c1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

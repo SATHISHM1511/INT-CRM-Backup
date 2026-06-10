@@ -1,0 +1,66 @@
+# C:\Users\LENOVO\Music\crm-3\Client\frontend\.env
+# C:\Users\LENOVO\Music\crm-3\Server\.env
+# C:\Users\LENOVO\Music\crm-3\Control Flow\backend\.env
+# C:\Users\LENOVO\Music\crm-3\Control Flow\frontend\.env
+
+# C:\Users\LENOVO\Music\crm-3\UserScreenshotAgent\.env
+# C:\Users\LENOVO\Music\crm-3\UserScreenshotAgent\dist
+# C:\Users\LENOVO\Music\crm-3\UserScreenshotAgent\node_modules
+
+# C:\Users\LENOVO\Music\crm-3\Server\node_modules
+# C:\Users\LENOVO\Music\crm-3\Client\frontend\node_modules
+# C:\Users\LENOVO\Music\crm-3\Client\frontend\dev-dist
+
+# C:\Users\LENOVO\Music\crm-3\Control Flow\frontend\node_modules
+
+# C:\Users\LENOVO\Music\crm-3\Control Flow\backend\node_modules
+
+# C:\Users\LENOVO\Music\crm-3\.gemini
+
+# C:\Users\LENOVO\Music\crm-3\.venv
+
+# Node
+node_modules/
+npm-debug.log
+
+# Environment files
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Build folders
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.gemini
+.venv
+.agent
+
+*.7z
+
+uploads/
+
+UserScreenshotAgent/
+
+meeting_summaries/
+
+uploads/
+
+config/
+

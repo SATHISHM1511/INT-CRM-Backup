@@ -1,0 +1,60 @@
+pipeline {
+agent any
+environment {
+    SERVER_IP = "172.31.49.221"
+    DEPLOY_PATH = "/home/ubuntu/crm/frontend-main"
+}
+stages {
+    stage('Create ENV') {
+        steps {
+            dir('Client/frontend') {
+                sh '''
+                cat <<EOF > .env
+                VITE_CRM_BACKEND_URL=$VITE_CRM_BACKEND_URL
+                VITE_CONTROL_FLOW_BACKEND_URL=$VITE_CONTROL_FLOW_BACKEND_URL
+                VITE_PYTHON_SERVER_URL=$VITE_PYTHON_SERVER_URL
+                VITE_CONTROL_FLOW_FRONTEND_URL=$VITE_CONTROL_FLOW_FRONTEND_URL
+                EOF
+                '''
+            }
+        }
+    }
+
+    stage('Install Dependencies') {
+        steps {
+            dir('Client/frontend') {
+                sh 'npm install'
+            }
+        }
+    }
+
+    stage('Build React App') {
+        steps {
+            dir('Client/frontend') {
+                sh 'npm run build'
+            }
+        }
+    }
+
+    stage('Deploy to EC2') {
+        steps {
+            sshagent(credentials: ['int-server-connection']) {
+                sh '''
+                rsync -rvz --delete --no-perms --no-owner --no-group --omit-dir-times -e "ssh -o StrictHostKeyChecking=no" Client/frontend/dist/ ubuntu@$SERVER_IP:$DEPLOY_PATH/
+                ssh -o StrictHostKeyChecking=no ubuntu@$SERVER_IP " sudo -n nginx -t && sudo -n systemctl reload nginx "
+                '''
+            }
+        }
+    }
+}
+
+post {
+    success {
+        echo "Frontend deployed successfully"
+    }
+
+    failure {
+        echo "Pipeline failed"
+    }
+}
+}
